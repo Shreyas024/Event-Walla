@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Local Event Finder</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Event Wala </h1>
+        <p>Discover events happening near you</p>
+        <a href="cart.html" class="cart-link">View Cart (<span id="cartCount">0</span>)</a>
+    </header>
+
+
+    <section class="search-section">
+        <div class="search-container">
+ 
+            <input type="text" id="city" placeholder="Enter city">
+
+
+            <select id="categorySelect">
+                <option value="all">All Categories</option>
+                <option value="Music">Music</option>
+                <option value="Tech">Tech</option>
+                <option value="Food">Food</option>
+                <option value="Fitness">Fitness</option>
+            </select>
+
+
+            <button onclick="searchEvents()">Search</button>
+        </div>
+    </section>
+
+    <section class="events-section">
+        <h2>Popular Local Events</h2>
+        <!-- Container for all event cards -->
+        <div class="events-container" id="eventsContainer">
+            <!-- Event 1 -->
+            <div class="event-card" data-category="Food">
+                <div class="event-header">
+                    <div class="event-name">AVAREBELE MELA</div>
+                    <div class="event-category">Food</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 4, 2026</p>
+                    <p><strong>Location:</strong> National College Ground, Bangalore</p>
+                    <p><strong>Price:</strong> ₹500</p>
+                </div>
+                <p class="event-description">Avarebele Mela is Bengaluru's most iconic and culturally rooted food festival, celebrating 26 glorious years of tradition, taste, and togetherness.</p>
+                <button class="book-btn" onclick='addToCart("AVAREBELE MELA", "Food", "January 4, 2026", "National College Ground, Bangalore", 500)'>Book Now</button>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="event-card" data-category="Music">
+                <div class="event-header">
+                    <div class="event-name">Piyush Mishra's Aarambha 2.0 by TOI</div>
+                    <div class="event-category">Music</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 20, 2026</p>
+                    <p><strong>Location:</strong> Nexus Mall, Bangalore</p>
+                    <p><strong>Price:</strong> ₹800</p>
+                </div>
+                <p class="event-description">Network with developers and learn about the latest tech trends.</p>
+                <button class="book-btn" onclick='addToCart("Piyush Mishra Aarambha 2.0 by TOI", "Music", "January 20, 2026", "Nexus Mall, Bangalore", 800)'>Book Now</button>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="event-card" data-category="Food">
+                <div class="event-header">
+                    <div class="event-name">Food Truck Fair</div>
+                    <div class="event-category">Food</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 2, 2026</p>
+                    <p><strong>Location:</strong> M.G. Road, Bangalore</p>
+                    <p><strong>Price:</strong> ₹300</p>
+                </div>
+                <p class="event-description">Taste delicious food from various food trucks around the city.</p>
+                <button class="book-btn" onclick='addToCart("Food Truck Fair", "Food", "January 2, 2026", "M.G. Road, Bangalore", 300)'>Book Now</button>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="event-card" data-category="Fitness">
+                <div class="event-header">
+                    <div class="event-name">Acro Yoga Session</div>
+                    <div class="event-category">Fitness</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 3, 2026</p>
+                    <p><strong>Location:</strong> Lulu Mall, Bangalore</p>
+                    <p><strong>Price:</strong> ₹400</p>
+                </div>
+                <p class="event-description">Join us for a relaxing yoga session by the beach.</p>
+                <button class="book-btn" onclick='addToCart("Acro Yoga Session", "Fitness", "January 3, 2026", "Lulu Mall, Bangalore", 400)'>Book Now</button>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="event-card" data-category="Music">
+                <div class="event-header">
+                    <div class="event-name">The Carnival Saturdays Night Show</div>
+                    <div class="event-category">Music</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 3, 2026</p>
+                    <p><strong>Location:</strong> M.G. Road, Bangalore</p>
+                    <p><strong>Price:</strong> ₹600</p>
+                </div>
+                <p class="event-description">Enjoy live jazz performances from talented local musicians.</p>
+                <button class="book-btn" onclick='addToCart("The Carnival Saturdays Night Show", "Music", "January 3, 2026", "M.G. Road, Bangalore", 600)'>Book Now</button>
+            </div>
+
+            <!-- Event 6 -->
+            <div class="event-card" data-category="Tech">
+                <div class="event-header">
+                    <div class="event-name">Coding Workshop</div>
+                    <div class="event-category">Tech</div>
+                </div>
+                <div class="event-details">
+                    <p><strong>Date:</strong> January 2, 2026</p>
+                    <p><strong>Location:</strong> Bangalore</p>
+                    <p><strong>Price:</strong> ₹700</p>
+                </div>
+                <p class="event-description">Learn basic programming skills in this beginner-friendly workshop.</p>
+                <button class="book-btn" onclick='addToCart("Coding Workshop", "Tech", "January 2, 2026", "Bangalore", 700)'>Book Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section">
+        <h2>Contact Us</h2>
+        <form class="contact-form" onsubmit="submitContact(event)">
+            <input type="text" id="contactName" placeholder="Your Name" required>
+            <input type="email" id="contactEmail" placeholder="Your Email" required>
+            <textarea id="contactMessage" placeholder="Your Message" rows="5" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+    </section>
+
+    <!-- Feedback Section -->
+    <section class="feedback">
+        <h3>Feedback Form</h3>
+        <textarea name="feedback" id="feedback" placeholder="Enter feedback.."></textarea>
+        <button onclick="saveFeedback()">Submit</button>
+        <p class="message" id="success" style="display: none;">Feedback Submitted</p>
+    </section>
+
+    <footer>
+        <p>© Local Event Finder</p>
+    </footer>
+
+
+    <script src="script.js"></script>
+</body>
+
+</html>
